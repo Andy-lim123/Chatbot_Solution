@@ -1,0 +1,188 @@
+{
+  "results": [
+    {
+      "name": "gangs page renders 13 cards",
+      "pass": true
+    },
+    {
+      "name": "rarity filter Common shows 2",
+      "pass": true,
+      "detail": "actual=2"
+    },
+    {
+      "name": "rarity filter Uncommon shows 2",
+      "pass": true,
+      "detail": "actual=2"
+    },
+    {
+      "name": "rarity filter Rare shows 3",
+      "pass": true,
+      "detail": "actual=3"
+    },
+    {
+      "name": "rarity filter Epic shows 3",
+      "pass": true,
+      "detail": "actual=3"
+    },
+    {
+      "name": "rarity filter Legendary shows 2",
+      "pass": true,
+      "detail": "actual=2"
+    },
+    {
+      "name": "rarity filter Mythic shows 1",
+      "pass": true,
+      "detail": "actual=1"
+    },
+    {
+      "name": "All filter restores 13 cards",
+      "pass": true
+    },
+    {
+      "name": "Bantay Kanto: modal shows vice leader",
+      "pass": true,
+      "detail": "Lena Ramos"
+    },
+    {
+      "name": "Bantay Kanto: modal shows 3 wardrobe looks",
+      "pass": true,
+      "detail": "Pagawaan Tanran, Kanto Coveralls, Bantay Watch"
+    },
+    {
+      "name": "Bantay Kanto: exactly 3 look list items",
+      "pass": true,
+      "detail": "count=3"
+    },
+    {
+      "name": "Bantay Kanto: modal shows hideout",
+      "pass": true,
+      "detail": "Kanto workshop"
+    },
+    {
+      "name": "The Clowns: modal shows vice leader",
+      "pass": true,
+      "detail": "Tess “Confetti” Agustin"
+    },
+    {
+      "name": "The Clowns: modal shows 3 wardrobe looks",
+      "pass": true,
+      "detail": "Juggler Check, Tailcoat Crew, Perya Overalls"
+    },
+    {
+      "name": "The Clowns: exactly 3 look list items",
+      "pass": true,
+      "detail": "count=3"
+    },
+    {
+      "name": "The Clowns: modal shows hideout",
+      "pass": true,
+      "detail": "Perya midway"
+    },
+    {
+      "name": "Pulang Dragon: modal shows vice leader",
+      "pass": true,
+      "detail": "Mayari Roxas"
+    },
+    {
+      "name": "Pulang Dragon: modal shows 3 wardrobe looks",
+      "pass": true,
+      "detail": "Pulang Tanran, Fight Camp, Terracotta Court"
+    },
+    {
+      "name": "Pulang Dragon: exactly 3 look list items",
+      "pass": true,
+      "detail": "count=3"
+    },
+    {
+      "name": "Pulang Dragon: modal shows hideout",
+      "pass": true,
+      "detail": "Red-tile courtyard"
+    },
+    {
+      "name": "keyboard: Enter opens gang modal",
+      "pass": true
+    },
+    {
+      "name": "keyboard: Escape closes modal and restores focus",
+      "pass": true,
+      "detail": "focus=View Bantay Kanto details"
+    },
+    {
+      "name": "hideouts page: 4 tier cards",
+      "pass": true
+    },
+    {
+      "name": "hideout capacities 3/5/7/9 shown",
+      "pass": true,
+      "detail": "observed=[\"3\",\"5\",\"7\",\"9\"]"
+    },
+    {
+      "name": "roster explains 9 NPCs with shared vice cap",
+      "pass": true
+    },
+    {
+      "name": "FAQ shows release-date honesty",
+      "pass": true
+    },
+    {
+      "name": "FAQ shows 13 gangs / 39 looks fact",
+      "pass": true
+    },
+    {
+      "name": "keyboard: Escape closes chat and restores launcher focus",
+      "pass": true,
+      "detail": "focus=Open Kalsada support chat"
+    },
+    {
+      "name": "keyboard: Enter on focused launcher reopens chat",
+      "pass": true
+    },
+    {
+      "name": "keyboard: Escape closes reopened chat",
+      "pass": true
+    },
+    {
+      "name": "probe: immediate Escape after keyboard-open closes chat (informational)",
+      "pass": false,
+      "detail": "dialog remained open — focus had not landed yet"
+    },
+    {
+      "name": "home: no horizontal overflow at 390px",
+      "pass": true,
+      "detail": "{\"viewport\":390,\"content\":390}"
+    },
+    {
+      "name": "gangs: no horizontal overflow at 390px",
+      "pass": true,
+      "detail": "{\"viewport\":390,\"content\":390}"
+    },
+    {
+      "name": "gang modal: no horizontal overflow at 390px",
+      "pass": true,
+      "detail": "{\"viewport\":390,\"content\":390}"
+    },
+    {
+      "name": "hideouts: no horizontal overflow at 390px",
+      "pass": true,
+      "detail": "{\"viewport\":390,\"content\":390}"
+    },
+    {
+      "name": "faq: no horizontal overflow at 390px",
+      "pass": true,
+      "detail": "{\"viewport\":390,\"content\":390}"
+    },
+    {
+      "name": "chat widget: no horizontal overflow at 390px",
+      "pass": true,
+      "detail": "{\"viewport\":390,\"content\":390}"
+    },
+    {
+      "name": "no unexpected console errors",
+      "pass": true,
+      "detail": "none"
+    }
+  ],
+  "consoleErrors": [],
+  "passed": 37,
+  "total": 38
+}

@@ -1,0 +1,20 @@
+# Dependencies / build output
+node_modules/
+dist/
+build/
+.vite/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local data / logs
+*.log
+.pglite/
+data/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db

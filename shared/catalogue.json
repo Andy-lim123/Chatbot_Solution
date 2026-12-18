@@ -1,0 +1,52 @@
+{
+  "game": {
+    "websiteName": "Kalsada",
+    "formerName": "Kurogane District",
+    "tagline": "Own the streets.",
+    "status": "in-development",
+    "robloxLink": null,
+    "rosterConcept": "Leader plus nine NPC members: a vice leader (right hand) plus eight others. Active NPC capacity is shared; the vice counts toward the cap.",
+    "currencies": [
+      { "key": "cash", "name": "Cash", "note": "Earned by playing; distinct from summon tickets." },
+      { "key": "summon_ticket", "name": "Summon Ticket", "note": "Used for gang summons; distinct from cash. Exact costs and drop odds are not confirmed." }
+    ],
+    "starterGang": "Starter crew is free. Planned mechanics are labeled as planned; no confirmed ticket costs, drop odds, release date, player balances or final prices.",
+    "guideSteps": [
+      "Start with a starter crew (free).",
+      "Earn cash and summon tickets by exploring and playing.",
+      "Upgrade your hideout to raise active NPC capacity.",
+      "Explore the district with your squad."
+    ]
+  },
+  "hideoutTiers": [
+    { "tier": 1, "name": "Tier 1 — Corner Spot", "activeNpcCapacity": 3 },
+    { "tier": 2, "name": "Tier 2 — Neighborhood Workshop", "activeNpcCapacity": 5 },
+    { "tier": 3, "name": "Tier 3 — District Hideout", "activeNpcCapacity": 7 },
+    { "tier": 4, "name": "Tier 4 — Stronghold", "activeNpcCapacity": 9 }
+  ],
+  "gangs": [
+    { "id": "bantay-kanto", "name": "Bantay Kanto", "rarity": "Common", "viceLeader": "Lena Ramos", "hideout": "Kanto workshop", "wardrobe": ["Pagawaan Tanran", "Kanto Coveralls", "Bantay Watch"] },
+    { "id": "takbo-kalye", "name": "Takbo Kalye", "rarity": "Common", "viceLeader": "Mara Flores", "hideout": "Kalye courtyard", "wardrobe": ["Kalye Runner", "Track Kalye", "Bubong Hood"] },
+    { "id": "sikad-iskinita", "name": "Sikad Iskinita", "rarity": "Uncommon", "viceLeader": "Ate Vi Bautista", "hideout": "Iskinita gym", "wardrobe": ["Gi Tanran", "Gym Floor", "Back-Alley Black"] },
+    { "id": "batang-bakal", "name": "Batang Bakal", "rarity": "Uncommon", "viceLeader": "Luz de Vera", "hideout": "Salvage yard", "wardrobe": ["Tagpi Tanran", "Scrap Jacket", "Hazard Vest"] },
+    { "id": "hanay-bakal", "name": "Hanay Bakal", "rarity": "Rare", "viceLeader": "Romy Castillo", "hideout": "Bakal foundry", "wardrobe": ["Iron Row", "Foundry Apron", "Heavy Line"] },
+    { "id": "batang-sluggers", "name": "Batang Sluggers", "rarity": "Rare", "viceLeader": "Aida Villarin", "hideout": "Neighborhood boxing club", "wardrobe": ["Corner Tanran", "Club Jacket", "Sparring Tank"] },
+    { "id": "kanto-breakers", "name": "Kanto Breakers", "rarity": "Rare", "viceLeader": "Sol Bernal", "hideout": "Rehearsal pavilion", "wardrobe": ["Rehearsal Tanran", "Pavilion Track", "Open Collar"] },
+    { "id": "the-clowns", "name": "The Clowns", "rarity": "Epic", "viceLeader": "Tess \u201cConfetti\u201d Agustin", "hideout": "Perya midway", "wardrobe": ["Juggler Check", "Tailcoat Crew", "Perya Overalls"] },
+    { "id": "asphalt-kings", "name": "Asphalt Kings", "rarity": "Epic", "viceLeader": "Mon Abesamis", "hideout": "Motorcycle clubhouse", "wardrobe": ["Lane Line", "Rider Leather", "Pit Lane"] },
+    { "id": "the-riot-crew", "name": "The Riot Crew", "rarity": "Epic", "viceLeader": "Lia Ponce", "hideout": "Dispatch depot", "wardrobe": ["Dispatch Tanran", "Courier Vest", "Depot Coverall"] },
+    { "id": "gintong-kamao", "name": "Gintong Kamao", "rarity": "Legendary", "viceLeader": "Amihan Bautista", "hideout": "Martial arts compound", "wardrobe": ["Gintong Tanran", "Compound Barong", "Gold Headband"] },
+    { "id": "the-faceless", "name": "The Faceless", "rarity": "Legendary", "viceLeader": "Belen Ortega", "hideout": "Print shop", "wardrobe": ["Ink Tanran", "Press Hood", "Proof Sheet"] },
+    { "id": "pulang-dragon", "name": "Pulang Dragon", "rarity": "Mythic", "viceLeader": "Mayari Roxas", "hideout": "Red-tile courtyard", "wardrobe": ["Pulang Tanran", "Fight Camp", "Terracotta Court"] }
+  ],
+  "faq": [
+    { "q": "What is Kalsada?", "a": "Kalsada is an original Roblox game set in a Filipino urban district. You build a crew, earn cash and summon tickets, upgrade your hideout and explore the neighborhood with your squad. The game is in development." },
+    { "q": "How do I start?", "a": "You begin with a free starter crew. From there you earn cash and summon tickets, upgrade your hideout, and explore the district with your squad." },
+    { "q": "How many gangs are there?", "a": "There are 13 gangs across six rarities: Common, Uncommon, Rare, Epic, Legendary and Mythic, with 39 wardrobe designs in total (3 looks per gang)." },
+    { "q": "How many members can I deploy?", "a": "Active NPC capacity depends on your hideout tier: Tier 1 allows 3, Tier 2 allows 5, Tier 3 allows 7 and Tier 4 allows 9. Your vice leader counts toward this shared cap." },
+    { "q": "What is the crew roster?", "a": "Each gang has a leader plus nine NPC members: a vice leader (your right hand) and eight others. Only the active capacity from your hideout tier can be deployed at once." },
+    { "q": "Are cash and summon tickets the same?", "a": "No. Cash and summon tickets are distinct currencies. Exact ticket costs and drop odds are planned mechanics and not yet confirmed." },
+    { "q": "When does the game release?", "a": "No release date has been confirmed. The game is in development." },
+    { "q": "I have an account problem or a refund question. What do I do?", "a": "Use the Support chat and ask for a human. Account issues, bugs, refunds/payments and security concerns are escalated to a human support agent. Never share passwords or payment details in chat." }
+  ]
+}

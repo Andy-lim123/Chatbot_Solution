@@ -1,0 +1,65 @@
+{
+  "ticketId": "7336fe14-e66f-4836-8868-8c4ff39b0136",
+  "results": [
+    {
+      "name": "page loads from localhost origin",
+      "pass": true
+    },
+    {
+      "name": "chat widget opens via mascot launcher",
+      "pass": true
+    },
+    {
+      "name": "live answer contains capacity 7",
+      "pass": true,
+      "detail": "Demo answer · not live AIDemo answer (local catalogue lookup, not live AI): Tier 3 — District Hideout allows 7 active NP"
+    },
+    {
+      "name": "live answer carries demo label",
+      "pass": true,
+      "detail": "Demo answer · not live AI"
+    },
+    {
+      "name": "sources cite catalogue hideout tier 3",
+      "pass": true,
+      "detail": "Sources (1)Kalsada catalogue (local demo)Hideout tier 3 · vshared/catalogue.json"
+    },
+    {
+      "name": "ticket created with honest pending status",
+      "pass": true,
+      "detail": "Support request 7336fe14-e66f-4836-8868-8c4ff39b0136 was saved. Human delivery is pending; it has not been confirmed as delivered. Chatwoot is not configured; t"
+    },
+    {
+      "name": "ticket explains why it is not delivered",
+      "pass": true
+    },
+    {
+      "name": "ticket id captured from UI",
+      "pass": true,
+      "detail": "7336fe14-e66f-4836-8868-8c4ff39b0136"
+    },
+    {
+      "name": "replies endpoint returns empty list for new ticket (DB row exists)",
+      "pass": true
+    },
+    {
+      "name": "second live answer reuses session (capacity 5)",
+      "pass": true,
+      "detail": "Demo answer · not live AIDemo answer (local catalogue lookup, not live AI): Tier 2 — Neighborhood Workshop allows 5 acti"
+    },
+    {
+      "name": "no failed API requests on localhost origin",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "no unexpected console errors",
+      "pass": true,
+      "detail": "none"
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "passed": 12,
+  "total": 12
+}

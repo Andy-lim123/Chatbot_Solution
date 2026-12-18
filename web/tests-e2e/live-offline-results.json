@@ -1,0 +1,29 @@
+{
+  "results": [
+    {
+      "name": "precondition: backend is down",
+      "pass": true,
+      "detail": "down"
+    },
+    {
+      "name": "offline error state shown",
+      "pass": true,
+      "detail": "Support service offlineSupport service offline. Your message has not been sent.Retry message"
+    },
+    {
+      "name": "widget says the message was NOT sent (no fake answer)",
+      "pass": true
+    },
+    {
+      "name": "retry button available",
+      "pass": true
+    },
+    {
+      "name": "no fabricated assistant answer appeared",
+      "pass": true,
+      "detail": "assistant bubbles=1 (1 = welcome only)"
+    }
+  ],
+  "passed": 5,
+  "total": 5
+}

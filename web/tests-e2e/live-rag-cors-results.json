@@ -1,0 +1,31 @@
+{
+  "results": [
+    {
+      "name": "backend default mode is rag, not demo",
+      "pass": true,
+      "detail": "{\"demoChat\":false,\"ragChat\":false,\"ragDetail\":\"Gemini and Qdrant must be configured; live RAG is unavailable\",\"chatwootDelivery\":\"not_configured\"}"
+    },
+    {
+      "name": "widget shows the transparent RAG-unavailable reason (503 surfaced, no canned answer)",
+      "pass": true,
+      "detail": "Support service offlineLive RAG is unavailable because required provider configuration is missing: gemini, qdrant. No AI answer was generated.Retry message"
+    },
+    {
+      "name": "127.0.0.1 origin: chat request is blocked (CORS) even though backend is up",
+      "pass": true,
+      "detail": "console: Access to fetch at 'http://localhost:8787/api/chat' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "name": "127.0.0.1 origin: widget misreports a live backend as offline (generic error)",
+      "pass": true,
+      "detail": "Support service offlineSupport service offline. Your message has not been sent.Retry message"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Access to fetch at 'http://localhost:8787/api/chat' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "passed": 4,
+  "total": 4
+}

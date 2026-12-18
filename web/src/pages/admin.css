@@ -1,0 +1,72 @@
+.operations {
+  min-height: 100vh;
+  background: #11151b;
+  color: #faf6ef;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.operations main {
+  max-width: 960px;
+  padding: 5vw;
+  margin: auto;
+}
+.operations :is(article, section, dialog) {
+  background: #1c222b;
+  color: inherit;
+  padding: clamp(14px, 3vw, 30px);
+  margin-block: 16px;
+  border: 1px solid #39414e;
+  border-radius: 16px;
+}
+.operations dialog {
+  margin: auto;
+  width: min(680px, 94vw);
+  max-height: 90dvh;
+  color: white;
+}
+.operations dialog::backdrop {
+  background: #05080bd9;
+}
+.operations :is(button, input, select) {
+  border: 1px solid #515966;
+  padding: 10px 14px;
+  border-radius: 9px;
+  margin: 5px;
+  max-width: 96%;
+  background: #10151b;
+  color: white;
+  font: inherit;
+}
+.operations button {
+  cursor: pointer;
+  background: #343e4c;
+}
+.operations button:is(:hover, :focus-visible),
+.operations .admin-button--primary {
+  background: #ffc567;
+  color: #17120d;
+}
+.operations button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.operations :is(header, .admin-dialog__header, .admin-drawer__header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.operations :is(label, small, .admin-field, .admin-version) {
+  display: block;
+  margin-top: 14px;
+}
+.operations :is(strong, .admin-eyebrow, .admin-status) {
+  color: #ffc567;
+}
+.operations svg {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.operations .admin-login {
+  max-width: 680px;
+}
