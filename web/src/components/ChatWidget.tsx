@@ -9,6 +9,7 @@ import {
   RotateCcw,
   ChevronDown,
   UserRound,
+  Bot,
   ExternalLink,
   LoaderCircle,
   ShieldCheck,
@@ -170,9 +171,29 @@ export default function ChatWidget() {
       return "";
     }
   });
-  const [inSupport, setInSupport] = useState(Boolean(ticketId));
+  const [ticketOpen, setTicketOpen] = useState(Boolean(ticketId));
+  const [inSupport, setInSupport] = useState(() => {
+    try {
+      return !!ticketId && sessionStorage.getItem("kalsada.pausedTicket") !== ticketId;
+    } catch {
+      return !!ticketId;
+    }
+  });
+  function switchChannel() {
+    if (!ticketOpen) {
+      setShowEscalation(true);
+      return;
+    }
+    try {
+      if (inSupport) sessionStorage.setItem("kalsada.pausedTicket", ticketId);
+      else sessionStorage.removeItem("kalsada.pausedTicket");
+    } catch {}
+    setInSupport(!inSupport);
+    inputRef.current?.focus();
+  }
   function track(id: string) {
     setTicketId(id);
+    setTicketOpen(true);
     setInSupport(true);
     setReplies([]);
     setTicketStatus(
@@ -180,6 +201,7 @@ export default function ChatWidget() {
     );
     try {
       sessionStorage.setItem("kalsada.ticket", id);
+      sessionStorage.removeItem("kalsada.pausedTicket");
     } catch {}
   }
   const [replies, setReplies] = useState<HumanReply[]>([]);
@@ -199,7 +221,7 @@ export default function ChatWidget() {
         top: logRef.current.scrollHeight,
         behavior: "smooth",
       });
-  }, [messages, pending, error, ticketStatus, replies, isOpen]);
+  }, [messages, pending, error, ticketStatus, replies, isOpen, inSupport]);
 
   const handleClose = () => {
     closeChat();
@@ -288,7 +310,7 @@ export default function ChatWidget() {
       setFailedQuestion("");
       const sid = result.sessionId || sessionId,
         token = result.sessionToken || sessionToken;
-      if (result.needsHuman && sid && token) {
+      if (result.needsHuman && !ticketOpen && sid && token) {
         try {
           track(
             (
@@ -382,7 +404,14 @@ export default function ChatWidget() {
             ? "An agent has taken your request."
             : "In the support queue. You can send more details here.",
       );
-      setInSupport(result.status !== "resolved");
+      setTicketOpen(result.status !== "resolved");
+      if (result.status === "resolved") {
+        setInSupport(false);
+        try {
+          sessionStorage.removeItem("kalsada.ticket");
+          sessionStorage.removeItem("kalsada.pausedTicket");
+        } catch {}
+      }
     } catch (caught) {
       setTicketStatus(
         caught instanceof Error
@@ -512,7 +541,7 @@ export default function ChatWidget() {
                         </details>
                       )}
                     </div>
-                    {message.needsHuman && !inSupport && (
+                    {message.needsHuman && !ticketOpen && (
                       <button
                         className="chat-inline-escalate"
                         onClick={() => setShowEscalation(true)}
@@ -550,7 +579,7 @@ export default function ChatWidget() {
                     </button>
                   </div>
                 )}
-                {ticketStatus && (
+                {ticketStatus && (inSupport || !ticketOpen) && (
                   <div className="ticket-status" role="status">
                     <ShieldCheck size={18} aria-hidden="true" />
                     <p>{ticketStatus}</p>
@@ -566,13 +595,13 @@ export default function ChatWidget() {
                     )}
                   </div>
                 )}
-                {replies.map((reply) => (
+                {(inSupport || !ticketOpen) && replies.map((reply) => (
                   <div className="human-reply" key={reply.id}>
                     <span>{reply.author}</span>
                     <p>{reply.content}</p>
                   </div>
                 ))}
-                {messages.length === 1 && (
+                {messages.length === 1 && !inSupport && (
                   <div className="chat-suggestions">
                     <span>Try asking</span>
                     {suggestions.map((suggestion) => (
@@ -643,11 +672,11 @@ export default function ChatWidget() {
                   <button
                     type="button"
                     className="escalate-button"
-                    hidden={inSupport}
-                    onClick={() => setShowEscalation(true)}
+                    disabled={pending}
+                    onClick={switchChannel}
                   >
-                    <UserRound size={16} aria-hidden="true" />
-                    Human support
+                    {inSupport ? <Bot size={16} aria-hidden="true" /> : <UserRound size={16} aria-hidden="true" />}
+                    {inSupport ? "Back to chatbot" : ticketOpen ? "Resume human support" : "Human support"}
                   </button>
                   <div className="chat-input-row">
                     <textarea
@@ -681,7 +710,7 @@ export default function ChatWidget() {
                   <p>
                     {inSupport
                       ? "Messaging human support"
-                      : "Unanswered questions go to human support."}{" "}
+                      : ticketOpen ? "Chatbot mode. Your support ticket is still open." : "Unanswered questions go to human support."}{" "}
                     Never share passwords.
                   </p>
                 </form>
