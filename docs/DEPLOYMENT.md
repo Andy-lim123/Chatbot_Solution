@@ -20,4 +20,5 @@ Use separate Vercel projects rooted at backend and web with access to the shared
 - For crawling allow only controlled public HTTPS origins in CRAWL_ALLOWED_ORIGINS. Restrict outbound access to public destinations at the hosting layer. Redirects are rejected. Leave crawling disabled without egress controls.
 - Build web with VITE_API_ORIGIN set to the backend HTTPS origin. Verify /admin routing, /api/health, /api/ready, CORS, cold starts, shared catalogue inclusion and upload size/time limits on preview. Readiness alone does not verify provider connectivity.
 - Keep the version drawer open through indexing and click Activate. No separate worker is required for the demo.
-- Verify from two browsers. Ask an unanswered question, claim it in /admin, exchange replies and resolve it. Check that the visitor returns to chatbot mode.
+- Verify from two browsers. Ask an unanswered question, send the first reply in /admin to claim it, exchange replies and resolve it. Check that the visitor returns to chatbot mode.
+

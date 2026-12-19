@@ -11,11 +11,12 @@ Authoritative spec: `docs/SPEC.md`. Single catalogue source of truth: `shared/ca
 | M2 | API and persistence | Local tests pass | API |
 | M3 | Versioned knowledge and retrieval | Live Gemini + Qdrant verified with two policy versions | API + web |
 | M4 | Admin and handoff | Local visitor and agent flow passed. Supabase Auth, Postgres and Realtime passed | API + web |
-| M5 | Release validation | See .qoder/handoff.md and docs/DEPLOYMENT.md. Vercel preview outstanding | QA |
+| M5 | Release validation | See .qoder/handoff.md and docs/DEPLOYMENT.md. Vercel production live, mobile RAG verified | QA |
 
 ## Constraints
 - No Docker (owner instruction). Local dev uses PGlite (embedded Postgres) instead of local containers; production uses Supabase Postgres via `DATABASE_URL`.
 - No public deployment without owner approval. No paid services. Secrets backend-only.
 - Live providers verified. Permanent admin role verified.
+
 
 
