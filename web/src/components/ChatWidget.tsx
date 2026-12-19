@@ -425,6 +425,18 @@ export default function ChatWidget() {
         } catch {}
       }
     } catch (caught) {
+      if (caught instanceof SupportApiError && caught.status === 404) {
+        setTicketOpen(false);
+        setInSupport(false);
+        setTicketId("");
+        setReplies([]);
+        setTicketStatus("This ticket is no longer available. New questions go to the chatbot.");
+        try {
+          sessionStorage.removeItem("kalsada.ticket");
+          sessionStorage.removeItem("kalsada.pausedTicket");
+        } catch {}
+        return;
+      }
       setTicketStatus(
         caught instanceof Error
           ? caught.message

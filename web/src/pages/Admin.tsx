@@ -1,6 +1,7 @@
 import { supabase, useSupportUpdates } from "../lib/support";
 import { useCallback, useEffect, useState } from "react";
 import AdminLogin from "../features/admin/AdminLogin";
+import ConfirmDialog from "../features/admin/ConfirmDialog";
 import VersionDrawer from "../features/admin/VersionDrawer";
 import SourceForm from "../features/admin/SourceForm";
 import { adminRequest, listKnowledgeDocuments } from "../lib/adminApi";
@@ -45,9 +46,16 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
   const [data, setData] = useState<{
     actor: string;
     tickets: Ticket[];
+    resolvedCount: number;
+    resolvedThrough: string;
     messages: number;
     mode: string;
   }>();
+  const [removal, setRemoval] = useState<
+    Ticket | { count: number; through: string }
+  >();
+  const [deleting, setDeleting] = useState(false);
+  const [feedback, setFeedback] = useState("");
   const [sessions, setSessions] = useState<
     { session_id: string; messages: number; latest: string }[]
   >([]);
@@ -98,7 +106,34 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
       setNote("Dashboard disconnected. Refresh to retry.");
     }
   });
+  async function deleteResolved() {
+    if (!removal || deleting) return;
+    setDeleting(true);
+    const target =
+      "id" in removal
+        ? removal.id
+        : "resolved?through=" + encodeURIComponent(removal.through);
+    try {
+      const result = (await adminRequest(
+        "/api/admin/tickets/" + target,
+        token,
+        {
+          method: "DELETE",
+        },
+      )) as { deleted: number };
+      setFeedback(
+        `Deleted ${result.deleted} resolved ticket${result.deleted === 1 ? "" : "s"}.`,
+      );
+    } catch (error) {
+      setFeedback(String(error));
+    } finally {
+      setRemoval(undefined);
+      await refresh("");
+      setDeleting(false);
+    }
+  }
   async function action(ticket: Ticket, verb: string, body?: string) {
+    setFeedback("");
     try {
       await adminRequest(
         "/api/admin/tickets/" + ticket.id + "/" + verb,
@@ -180,6 +215,41 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
             ))}
           </details>
           <h2>Support tickets</h2>
+          <button
+            className="ticket-delete"
+            disabled={!data.resolvedCount || deleting}
+            onClick={() =>
+              setRemoval({
+                count: data.resolvedCount,
+                through: data.resolvedThrough,
+              })
+            }
+          >
+            Clear all resolved tickets ({data.resolvedCount})
+          </button>
+          {feedback && <p role="status">{feedback}</p>}
+          {removal && (
+            <ConfirmDialog
+              title={
+                "id" in removal
+                  ? "Delete resolved ticket?"
+                  : "Clear all resolved tickets?"
+              }
+              description={
+                ("id" in removal
+                  ? `Permanently delete “${removal.subject}” and its replies?`
+                  : `Permanently delete all ${removal.count} resolved tickets and their replies, including tickets outside this list?`) +
+                " Chatbot history is kept. This cannot be undone."
+              }
+              destructive
+              busy={deleting}
+              confirmLabel={
+                "id" in removal ? "Delete ticket" : "Clear all resolved tickets"
+              }
+              onCancel={() => setRemoval(undefined)}
+              onConfirm={deleteResolved}
+            />
+          )}
           {!data.tickets.length && <p>No tickets yet.</p>}
           {data.tickets.map((t) => (
             <article key={t.id}>
@@ -206,6 +276,15 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
               {t.replies.map((x, i) => (
                 <p key={i}>{x}</p>
               ))}
+              {t.status === "resolved" && (
+                <button
+                  className="ticket-delete"
+                  disabled={deleting}
+                  onClick={() => setRemoval(t)}
+                >
+                  Delete ticket
+                </button>
+              )}
               {(!t.assigned_to || t.assigned_to === data.actor) && (
                 <>
                   {t.status === "open" && (

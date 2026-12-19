@@ -289,9 +289,18 @@ export function adminRouter(c: AppConfig, db: Database) {
       tickets,
       actor: res.locals.actor,
       mode: c.aiMode,
-      messages: (
-        await db.query<{ n: number }>("select count(*)::int n from messages")
-      ).rows[0]?.n,
+      ...(
+        await db.query<{
+          messages: number;
+          resolvedCount: number;
+          resolvedThrough: string;
+        }>(`
+        select (select count(*)::int from messages) as messages,
+               count(*)::int as "resolvedCount",
+               to_char(now() at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as "resolvedThrough"
+        from tickets where status='resolved'
+      `)
+      ).rows[0],
     });
   });
   r.get("/conversations", async (_, res) => {
@@ -312,6 +321,27 @@ export function adminRouter(c: AppConfig, db: Database) {
         )
       ).rows,
     );
+  });
+  r.delete("/tickets/resolved", async (req, res) => {
+    const through = z.string().datetime().parse(req.query.through);
+    const result = await db.query(
+      "delete from tickets where status='resolved' and updated_at <= $1::timestamptz",
+      [through],
+    );
+    res.json({ deleted: result.rowCount });
+  });
+  r.delete("/tickets/:id", async (req, res) => {
+    const result = await db.query(
+      "delete from tickets where id=$1 and status='resolved'",
+      [uuid.parse(req.params.id)],
+    );
+    if (!result.rowCount)
+      throw new HttpError(
+        409,
+        "NOT_RESOLVED",
+        "Ticket is missing or no longer resolved.",
+      );
+    res.json({ deleted: 1 });
   });
   r.post("/tickets/:id/reply", async (req, res) => {
     const body = z.string().trim().min(1).max(2000).parse(req.body.body);

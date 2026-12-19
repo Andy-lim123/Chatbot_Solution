@@ -91,6 +91,42 @@ describe("tickets", () => {
       .post(thread)
       .send({ ...session, body: "Closed" })
       .expect(404);
+    await request(app).delete(path).expect(403);
+    await request(app).delete(path).set(auth).expect(200, { deleted: 1 });
+    expect(
+      (await database.query("select id from ticket_replies")).rowCount,
+    ).toBe(0);
+  });
+
+  it("clears only previously resolved tickets, including those outside the dashboard list", async () => {
+    const { sessionId } = await createSession();
+    const auth = { "X-Admin-Token": "testing" };
+    const api = request(app);
+    await database.query(
+      `insert into tickets(id,session_id,subject,issue,delivery_state,status)
+      select gen_random_uuid(),$1,'test','issue','pending',
+        case when i=1 then 'open' when i=2 then 'assigned' else 'resolved' end
+      from generate_series(1,54) i`,
+      [sessionId],
+    );
+    const { body } = await api
+      .get("/api/admin/dashboard")
+      .set(auth)
+      .expect(200);
+    expect(body.resolvedCount).toBe(52);
+    for (const t of body.tickets.filter(
+      (t: { status: string }) => t.status !== "resolved",
+    ))
+      await api
+        .delete("/api/admin/tickets/" + t.id)
+        .set(auth)
+        .expect(409);
+    const path =
+      "/api/admin/tickets/resolved?through=" +
+      encodeURIComponent(body.resolvedThrough);
+    await api.delete(path).expect(403);
+    await api.delete(path).set(auth).expect(200, { deleted: 52 });
+    expect((await database.query("select id from tickets")).rowCount).toBe(2);
   });
 
   it("prevents another session or an invalid token from reading a ticket", async () => {

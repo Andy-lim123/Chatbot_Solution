@@ -70,3 +70,13 @@
 .operations .admin-login {
   max-width: 680px;
 }
+.operations button.ticket-delete {
+  border-color: #97504b;
+  color: #ffb6ad;
+  background: #351f24;
+}
+.operations button.admin-button--danger,
+.operations button.ticket-delete:hover:not(:disabled) {
+  background: #a72d34;
+  color: white;
+}
