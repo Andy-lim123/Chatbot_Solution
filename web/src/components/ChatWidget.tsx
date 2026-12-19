@@ -310,7 +310,19 @@ export default function ChatWidget() {
       setFailedQuestion("");
       const sid = result.sessionId || sessionId,
         token = result.sessionToken || sessionToken;
-      if (result.needsHuman && !ticketOpen && sid && token) {
+      if (result.needsHuman && sid && token) {
+        if (ticketOpen && ticketId) {
+          // Reuse the visitor's current ticket and forward only this question.
+          switchChannel();
+          try {
+            await followUp(ticketId, { sessionId: sid, sessionToken: token }, clean);
+            await loadReplies();
+          } catch {
+            setInput(clean);
+            setTicketStatus("Your question wasn't sent. Check the ticket and try again.");
+          }
+          return;
+        }
         try {
           track(
             (
