@@ -80,3 +80,236 @@
   background: #a72d34;
   color: white;
 }
+
+.operations main:not(.admin-login) {
+  max-width: 1180px;
+  padding: clamp(14px, 3vw, 38px);
+}
+.operations main:not(.admin-login) :is(h1, h2) {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1;
+  margin: 0;
+}
+.operations main:not(.admin-login) h2 {
+  margin: 38px 0 14px;
+}
+.inbox-title,
+.inbox-row,
+.inbox-head,
+.empty-inbox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.inbox-title,
+.inbox-head {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.operations .inbox-title button {
+  font-size: 13px;
+  margin: 0;
+}
+.support-inbox,
+.empty-inbox {
+  border: 1px solid #39414e;
+  border-radius: 16px;
+  background: #191f28;
+  overflow: hidden;
+}
+.empty-inbox {
+  padding: 36px;
+  justify-content: center;
+  color: #bfc7d3;
+}
+.support-inbox {
+  display: grid;
+  grid-template-columns: minmax(270px, 32%) minmax(0, 1fr);
+  height: clamp(480px, 69dvh, 720px);
+  font-size: 14px;
+}
+.inbox-list,
+.inbox-log {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #475568 transparent;
+  scrollbar-width: thin;
+}
+.inbox-list {
+  padding: 8px;
+  border-right: 1px solid #39414e;
+}
+.operations .inbox-list button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin: 0 0 5px;
+  max-width: none;
+  min-width: 0;
+  border: 1px solid transparent;
+  background: none;
+  color: #eef2fa;
+  padding: 14px;
+}
+.operations .inbox-list button:hover {
+  background: #262e3a;
+}
+.operations .inbox-list button[aria-pressed="true"] {
+  background: #342d22;
+  border-color: #b9914e;
+}
+.inbox-state {
+  color: #ffcd79;
+  font-size: 12px;
+}
+.inbox-state.assigned {
+  color: #86e5bb;
+}
+.inbox-state.resolved,
+.inbox-meta,
+.inbox-preview,
+.inbox-notice,
+.inbox-compose small {
+  color: #adb8c7;
+  font-size: 12px;
+}
+.inbox-subject,
+.inbox-preview {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inbox-subject {
+  margin: 5px 0 1px;
+}
+.inbox-chat {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  min-width: 0;
+}
+.inbox-head {
+  padding: 14px 18px;
+  margin: 0;
+  border-bottom: 1px solid #39414e;
+}
+.operations .inbox-head button {
+  font-size: 13px;
+  padding: 7px 10px;
+  margin: 2px;
+}
+.inbox-log {
+  background: #12171e;
+  padding: 20px;
+  min-width: 0;
+}
+.inbox-log details {
+  margin-bottom: 16px;
+  color: #bcc7d6;
+}
+.inbox-log summary {
+  cursor: pointer;
+  color: #ffcd79;
+}
+.inbox-message {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  width: fit-content;
+  max-width: 84%;
+  background: #27303c;
+  border-radius: 14px 14px 14px 3px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.inbox-message b {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: #c0cddd;
+}
+.inbox-message.agent {
+  background: #ffce80;
+  color: #221b11;
+  margin-left: auto;
+  border-radius: 14px 14px 3px 14px;
+}
+.inbox-message.agent b {
+  color: #714515;
+}
+.inbox-notice,
+.inbox-compose {
+  padding: 14px;
+  border-top: 1px solid #39414e;
+}
+.inbox-compose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.inbox-compose textarea {
+  resize: none;
+  background: #10151b;
+  border: 1px solid #515966;
+  border-radius: 10px;
+  color: white;
+  font: inherit;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.inbox-compose textarea:focus {
+  outline: 2px solid #ffc567;
+}
+.operations .inbox-compose button {
+  background: #ffc567;
+  color: #221b11;
+  font-weight: 700;
+  margin: 0;
+  max-width: none;
+}
+.operations .inbox-compose small {
+  grid-column: 1/-1;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .support-inbox {
+    grid-template-columns: 100%;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: clamp(530px, 78dvh, 680px);
+  }
+  .inbox-list {
+    display: flex;
+    gap: 6px;
+    border-right: 0;
+    border-bottom: 1px solid #39414e;
+  }
+  .operations .inbox-list button {
+    flex: 0 0 235px;
+    margin: 0;
+    padding: 8px 12px;
+  }
+  .inbox-preview {
+    display: none;
+  }
+  .inbox-head,
+  .inbox-compose,
+  .inbox-log {
+    padding: 10px;
+  }
+  .inbox-compose textarea {
+    font-size: 16px;
+  }
+  .inbox-head {
+    gap: 4px;
+  }
+}
+.operations .inbox-head button, .operations .inbox-compose button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}

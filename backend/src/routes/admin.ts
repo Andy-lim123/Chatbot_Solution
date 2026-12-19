@@ -282,7 +282,15 @@ export function adminRouter(c: AppConfig, db: Database) {
   r.get("/dashboard", async (_, res) => {
     const tickets = (
       await db.query(
-        "select id,subject,issue,status,assigned_to,case when transcript_consent then session_id end as transcript_session,array(select author_type || ': ' || body from ticket_replies where ticket_id=t.id order by created_at) replies from tickets t order by (status='resolved'),created_at desc limit 50",
+        `select t.id, subject, issue, status, assigned_to, username, t.created_at,
+          coalesce((select max(created_at) from ticket_replies where ticket_id=t.id),t.created_at) as activity,
+          case when transcript_consent then (
+            select json_agg(json_build_object('role',role,'content',content) order by created_at)
+            from messages where session_id=t.session_id and created_at<=t.created_at and role in ('user','assistant')
+          ) end as transcript,
+          array(select author_type || ': ' || body from ticket_replies
+                where ticket_id=t.id order by created_at,id) as replies
+        from tickets t order by (status='resolved'),activity desc limit 50`,
       )
     ).rows;
     res.json({
@@ -346,7 +354,13 @@ export function adminRouter(c: AppConfig, db: Database) {
   r.post("/tickets/:id/reply", async (req, res) => {
     const body = z.string().trim().min(1).max(2000).parse(req.body.body);
     const saved = await db.query(
-      "insert into ticket_replies(id,ticket_id,author_type,body) select $1,id,'agent',$3 from tickets where id=$2 and status <> 'resolved' and (assigned_to is null or assigned_to=$4) returning id",
+      `with claimed as (
+        update tickets set status='assigned', assigned_to=$4, updated_at=now()
+        where id=$2 and status <> 'resolved' and (assigned_to is null or assigned_to=$4)
+        returning id
+      )
+      insert into ticket_replies(id,ticket_id,author_type,body)
+      select $1,id,'agent',$3 from claimed returning id`,
       [randomUUID(), uuid.parse(req.params.id), body, res.locals.actor],
     );
     if (!saved.rowCount)

@@ -57,15 +57,20 @@ describe("tickets", () => {
     const path = "/api/admin/tickets/" + response.body.ticket.id;
     const auth = { "X-Admin-Token": "testing" };
     await request(app)
-      .post(path + "/status")
-      .set(auth)
-      .send({ body: "assigned" })
-      .expect(200);
-    await request(app)
       .post(path + "/reply")
       .set(auth)
       .send({ body: "Can I help?" })
       .expect(200);
+    const inbox = await request(app)
+      .get("/api/admin/dashboard")
+      .set(auth)
+      .expect(200);
+    expect(inbox.body.tickets[0]).toMatchObject({
+      status: "assigned",
+      assigned_to: inbox.body.actor,
+      transcript: null,
+      replies: ["agent: Can I help?"],
+    });
     const thread = "/api/tickets/" + response.body.ticket.id + "/replies";
     await request(app)
       .post(thread)

@@ -8,15 +8,7 @@ import { adminRequest, listKnowledgeDocuments } from "../lib/adminApi";
 import type { KnowledgeDocument } from "../types/knowledge";
 import "./admin.css";
 
-type Ticket = {
-  id: string;
-  subject: string;
-  issue: string;
-  status: string;
-  assigned_to: string | null;
-  transcript_session?: string;
-  replies: string[];
-};
+import SupportInbox, { type Ticket } from "../features/admin/SupportInbox";
 export default function Admin() {
   const [token, login] = useState("");
   useEffect(() => {
@@ -97,7 +89,7 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
   useEffect(() => {
     void refresh("");
   }, [refresh]);
-  useSupportUpdates(!!data, async () => {
+  async function reloadInbox() {
     try {
       setData(
         (await adminRequest("/api/admin/dashboard", token)) as typeof data,
@@ -105,7 +97,8 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
     } catch {
       setNote("Dashboard disconnected. Refresh to retry.");
     }
-  });
+  }
+  useSupportUpdates(!!data, reloadInbox);
   async function deleteResolved() {
     if (!removal || deleting) return;
     setDeleting(true);
@@ -140,7 +133,7 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
         token,
         { method: "POST", body: JSON.stringify({ body }) },
       );
-      await refresh("Ticket updated");
+      await reloadInbox();
       return true;
     } catch (e) {
       setNote(String(e));
@@ -160,7 +153,51 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
             {data.mode} · {data.messages} chat messages · {data.tickets.length}{" "}
             recent tickets
           </p>
-          <h1>Knowledge base</h1>
+          <div className="inbox-title">
+            <h1>Support inbox</h1>
+            <button
+              className="ticket-delete"
+              disabled={!data.resolvedCount || deleting}
+              onClick={() =>
+                setRemoval({
+                  count: data.resolvedCount,
+                  through: data.resolvedThrough,
+                })
+              }
+            >
+              Clear all resolved tickets ({data.resolvedCount})
+            </button>
+          </div>
+          {feedback && <p role="status">{feedback}</p>}
+          {removal && (
+            <ConfirmDialog
+              title={
+                "id" in removal
+                  ? "Delete resolved ticket?"
+                  : "Clear all resolved tickets?"
+              }
+              description={
+                ("id" in removal
+                  ? `Permanently delete “${removal.subject}” and its replies?`
+                  : `Permanently delete all ${removal.count} resolved tickets and their replies, including tickets outside this list?`) +
+                " Chatbot history is kept. This cannot be undone."
+              }
+              destructive
+              busy={deleting}
+              confirmLabel={
+                "id" in removal ? "Delete ticket" : "Clear all resolved tickets"
+              }
+              onCancel={() => setRemoval(undefined)}
+              onConfirm={deleteResolved}
+            />
+          )}
+          <SupportInbox
+            tickets={data.tickets}
+            actor={data.actor}
+            action={action}
+            remove={setRemoval}
+          />
+          <h2>Knowledge base</h2>
           <button
             onClick={() => {
               select(undefined);
@@ -214,127 +251,6 @@ function Workspace({ token, logout }: { token: string; logout: () => void }) {
               </p>
             ))}
           </details>
-          <h2>Support tickets</h2>
-          <button
-            className="ticket-delete"
-            disabled={!data.resolvedCount || deleting}
-            onClick={() =>
-              setRemoval({
-                count: data.resolvedCount,
-                through: data.resolvedThrough,
-              })
-            }
-          >
-            Clear all resolved tickets ({data.resolvedCount})
-          </button>
-          {feedback && <p role="status">{feedback}</p>}
-          {removal && (
-            <ConfirmDialog
-              title={
-                "id" in removal
-                  ? "Delete resolved ticket?"
-                  : "Clear all resolved tickets?"
-              }
-              description={
-                ("id" in removal
-                  ? `Permanently delete “${removal.subject}” and its replies?`
-                  : `Permanently delete all ${removal.count} resolved tickets and their replies, including tickets outside this list?`) +
-                " Chatbot history is kept. This cannot be undone."
-              }
-              destructive
-              busy={deleting}
-              confirmLabel={
-                "id" in removal ? "Delete ticket" : "Clear all resolved tickets"
-              }
-              onCancel={() => setRemoval(undefined)}
-              onConfirm={deleteResolved}
-            />
-          )}
-          {!data.tickets.length && <p>No tickets yet.</p>}
-          {data.tickets.map((t) => (
-            <article key={t.id}>
-              <strong>{t.subject}</strong> · {t.status}
-              {t.assigned_to === data.actor ? " · Yours" : ""}
-              {t.issue !== t.subject && <p>{t.issue}</p>}
-              {t.transcript_session && (
-                <button
-                  onClick={async () => {
-                    await inspect("/" + t.transcript_session);
-                    const panel =
-                      document.querySelector<HTMLDetailsElement>(
-                        "#recent-chats",
-                      );
-                    if (panel) {
-                      panel.open = true;
-                      panel.scrollIntoView();
-                    }
-                  }}
-                >
-                  View shared chat
-                </button>
-              )}
-              {t.replies.map((x, i) => (
-                <p key={i}>{x}</p>
-              ))}
-              {t.status === "resolved" && (
-                <button
-                  className="ticket-delete"
-                  disabled={deleting}
-                  onClick={() => setRemoval(t)}
-                >
-                  Delete ticket
-                </button>
-              )}
-              {(!t.assigned_to || t.assigned_to === data.actor) && (
-                <>
-                  {t.status === "open" && (
-                    <button onClick={() => action(t, "status", "assigned")}>
-                      Assign to me
-                    </button>
-                  )}
-                  <button
-                    onClick={() =>
-                      action(
-                        t,
-                        "status",
-                        t.status === "resolved" ? "open" : "resolved",
-                      )
-                    }
-                  >
-                    {t.status === "resolved" ? "Reopen" : "Resolve"}
-                  </button>
-                  {t.status === "assigned" && (
-                    <button onClick={() => action(t, "status", "open")}>
-                      Unassign
-                    </button>
-                  )}
-                  {t.status !== "resolved" && (
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        const form = e.currentTarget;
-                        void action(
-                          t,
-                          "reply",
-                          String(new FormData(e.currentTarget).get("body")),
-                        ).then((ok) => {
-                          if (ok) form.reset();
-                        });
-                      }}
-                    >
-                      <input
-                        name="body"
-                        required
-                        maxLength={2000}
-                        placeholder="Public reply in visitor chat"
-                      />
-                      <button>Reply</button>
-                    </form>
-                  )}
-                </>
-              )}
-            </article>
-          ))}
           {form ? (
             <SourceForm
               token={token}
