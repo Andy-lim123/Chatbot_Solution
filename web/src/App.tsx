@@ -9,24 +9,26 @@ import HideoutsPage from './pages/HideoutsPage';
 import FaqPage from './pages/FaqPage';
 import SupportPage from './pages/SupportPage';
 import NotFoundPage from './pages/NotFoundPage';
+import Admin from './pages/Admin';
 
 export default function App() {
   return (
-    <ChatProvider>
-      <Routes><Route path="/admin" element={<Admin />} />
-        <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="guide" element={<GuidePage />} />
-          <Route path="gangs" element={<GangsPage />} />
-          <Route path="hideouts" element={<HideoutsPage />} />
-          <Route path="faq" element={<FaqPage />} />
-          <Route path="support" element={<SupportPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
-      <ChatWidget />
-    </ChatProvider>
+    <Routes>
+      <Route path="/admin" element={<Admin />} />
+      <Route element={
+        <ChatProvider>
+          <Layout />
+          <ChatWidget />
+        </ChatProvider>
+      }>
+        <Route index element={<HomePage />} />
+        <Route path="guide" element={<GuidePage />} />
+        <Route path="gangs" element={<GangsPage />} />
+        <Route path="hideouts" element={<HideoutsPage />} />
+        <Route path="faq" element={<FaqPage />} />
+        <Route path="support" element={<SupportPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
-
-import Admin from './pages/Admin';
